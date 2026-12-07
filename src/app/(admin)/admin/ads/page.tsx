@@ -9,7 +9,7 @@ import NextImage from 'next/image'
 const placements = {
     header_bottom: 'Below Menu',
     article_before: 'Before Article',
-    article_middle: 'Middle of Article',
+    article_middle: 'Iklan Tengah,
     article_after: 'After Article',
     sidebar: 'Sidebar (News Detail)',
     section_sidebar: 'Category Section Sidebar',
