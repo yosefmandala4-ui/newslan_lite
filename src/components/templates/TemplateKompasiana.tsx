@@ -233,7 +233,10 @@ export default function TemplateKompasiana({
                                                         className="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold text-white truncate max-w-[110px]"
                                                         style={{
                                                             backgroundColor:
-                                                                item.categories?.bg_color || '#0077b6',
+                                                                item.categories?.bg_color &&
+                                                                !/^#fff(fff)?$/i.test(item.categories.bg_color)
+                                                                    ? item.categories.bg_color
+                                                                    : '#0077b6',
                                                         }}
                                                     >
                                                         {item.categories?.name || 'Berita'}
@@ -250,32 +253,6 @@ export default function TemplateKompasiana({
                                     ))}
                                 </div>
                             </section>
-                        )}
-
-                        {/* Optional Banner Slider */}
-                        {banners && banners.length > 0 && (
-                            <div className="bg-white rounded-2xl border border-gray-200/80 p-3 shadow-sm overflow-hidden">
-                                <div className="flex gap-3 overflow-x-auto no-scrollbar snap-x">
-                                    {banners.map((b) => (
-                                        <a
-                                            key={b.id}
-                                            href={b.link_url || '#'}
-                                            target={b.link_url ? '_blank' : undefined}
-                                            rel="noopener noreferrer"
-                                            className="relative shrink-0 w-full aspect-[16/5] rounded-xl overflow-hidden snap-start bg-gray-100"
-                                        >
-                                            {b.image_url && (
-                                                <Image
-                                                    src={b.image_url}
-                                                    alt={b.title || 'Banner'}
-                                                    fill
-                                                    className="object-cover"
-                                                />
-                                            )}
-                                        </a>
-                                    ))}
-                                </div>
-                            </div>
                         )}
 
                         {/* Feed Filter Tabs */}

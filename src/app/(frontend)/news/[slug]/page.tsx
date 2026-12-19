@@ -152,6 +152,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
 
         switch (activeTemplate) {
             case 'cnn':
+            case 'kompasiana':
                 return <DetailCNN {...props} />
             case 'detik':
                 return <DetailDetik {...props} />
