@@ -1,4 +1,4 @@
-name = "newslan-lite"
+name = "newslans"
 main = ".open-next/worker.js"
 compatibility_date = "2024-11-01"
 compatibility_flags = [ "nodejs_compat" ]
@@ -9,6 +9,12 @@ binding = "ASSETS"
 
 [observability]
 enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "newslan-db"
+database_id = "4cce72f9-de18-41a9-ac4d-817a310823c0"
+migrations_dir = "db"
 
 [vars]
 NEXT_PUBLIC_SUPABASE_URL = "https://dbpntvkkwjcqbzfgwobi.supabase.co"

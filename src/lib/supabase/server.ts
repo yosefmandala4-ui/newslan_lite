@@ -1,86 +1,104 @@
-import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
+import { getCloudflareContext } from '@opennextjs/cloudflare'
+import { D1QueryBuilder, QueryRequest, QueryResult } from '@/lib/d1/query-builder'
+import { executeD1Query } from '@/lib/d1/executor'
+import { verifySession, SESSION_COOKIE_NAME } from '@/lib/auth/session'
 
-// Dummy client to safely handle missing env vars at build time without crashing or hanging
-const dummySupabase: any = new Proxy({}, {
-    get: (target, prop) => {
-        if (prop === 'then') return undefined; // Prevent infinite await hangs
-        if (prop === 'data') return null;
-        if (prop === 'error') return new Error('Missing Config');
-        if (prop === 'count') return 0;
-        return () => dummySupabase; // Allow infinite chaining like .from().select().eq().single()
+async function getD1(): Promise<D1Database | null> {
+    try {
+        const { env } = await getCloudflareContext({ async: true })
+        return ((env as any).DB as D1Database) || null
+    } catch {
+        return null
     }
-});
+}
+
+async function serverExecutor(req: QueryRequest): Promise<QueryResult> {
+    const db = await getD1()
+    if (!db) {
+        return { data: null, error: { message: 'D1 database binding (DB) not available' } }
+    }
+    return executeD1Query(db, req)
+}
+
+function makeServerClient(getCookieToken?: () => Promise<string | undefined>) {
+    return {
+        from(table: string) {
+            return new D1QueryBuilder(table, serverExecutor)
+        },
+        async rpc(fnName: string, args?: Record<string, any>): Promise<QueryResult> {
+            const db = await getD1()
+            if (!db) {
+                return { data: null, error: { message: 'D1 database binding (DB) not available' } }
+            }
+            if (fnName === 'increment_article_views' && args?.article_id) {
+                try {
+                    await db
+                        .prepare('UPDATE articles SET views_count = COALESCE(views_count, 0) + 1 WHERE id = ?')
+                        .bind(args.article_id)
+                        .run()
+                    return { data: null, error: null }
+                } catch (err: any) {
+                    return { data: null, error: { message: err?.message || 'RPC error' } }
+                }
+            }
+            return { data: null, error: { message: `Unknown RPC: ${fnName}` } }
+        },
+        auth: {
+            async getUser() {
+                const token = getCookieToken ? await getCookieToken() : undefined
+                const session = await verifySession(token)
+                if (!session) return { data: { user: null }, error: null }
+                return {
+                    data: {
+                        user: {
+                            id: session.id,
+                            email: session.email,
+                            user_metadata: {
+                                full_name: session.full_name,
+                                role: session.role,
+                            },
+                        },
+                    },
+                    error: null,
+                }
+            },
+            async getSession() {
+                const token = getCookieToken ? await getCookieToken() : undefined
+                const session = await verifySession(token)
+                if (!session) return { data: { session: null }, error: null }
+                return {
+                    data: {
+                        session: {
+                            user: {
+                                id: session.id,
+                                email: session.email,
+                                user_metadata: {
+                                    full_name: session.full_name,
+                                    role: session.role,
+                                },
+                            },
+                        },
+                    },
+                    error: null,
+                }
+            },
+            async signOut() {
+                return { error: null }
+            },
+        },
+    }
+}
 
 export async function createClient() {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
-    if (!supabaseUrl || !supabaseKey || supabaseUrl === 'undefined' || supabaseKey === 'undefined') {
-        console.error('Supabase URL or Key is missing!')
-        return dummySupabase;
-    }
-
     const cookieStore = await cookies()
-
-    return createServerClient(
-        supabaseUrl,
-        supabaseKey,
-        {
-            cookies: {
-                getAll() {
-                    return cookieStore.getAll()
-                },
-                setAll(cookiesToSet) {
-                    try {
-                        cookiesToSet.forEach(({ name, value, options }) =>
-                            cookieStore.set(name, value, options)
-                        )
-                    } catch {
-                        // The `setAll` method was called from a Server Component.
-                    }
-                },
-            },
-        }
-    )
+    return makeServerClient(async () => cookieStore.get(SESSION_COOKIE_NAME)?.value)
 }
 
 export function createPublicClient() {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
-    if (!supabaseUrl || !supabaseKey || supabaseUrl === 'undefined' || supabaseKey === 'undefined') {
-        return dummySupabase;
-    }
-
-    return createServerClient(
-        supabaseUrl,
-        supabaseKey,
-        {
-            cookies: {
-                getAll() { return [] },
-                setAll(cookiesToSet) { },
-            },
-        }
-    )
+    return makeServerClient()
 }
 
 export function createAdminClient() {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY
-
-    if (!supabaseUrl || !supabaseKey || supabaseUrl === 'undefined' || supabaseKey === 'undefined') {
-        return dummySupabase;
-    }
-
-    return createServerClient(
-        supabaseUrl,
-        supabaseKey,
-        {
-            cookies: {
-                getAll() { return [] },
-                setAll(cookiesToSet) { },
-            },
-        }
-    )
+    return makeServerClient()
 }
