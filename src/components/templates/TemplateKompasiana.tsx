@@ -80,7 +80,11 @@ export default function TemplateKompasiana({
             {breakingNews && breakingNews.length > 0 && (
                 <div className="bg-white border-b border-gray-200">
                     <div className="max-w-[1200px] mx-auto px-3 sm:px-6">
-                        <BreakingNewsTicker news={breakingNews} />
+                        <BreakingNewsTicker
+                            news={breakingNews
+                                .map((b: any) => (typeof b === 'string' ? b : b?.title))
+                                .filter(Boolean)}
+                        />
                     </div>
                 </div>
             )}
