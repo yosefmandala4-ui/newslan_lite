@@ -127,8 +127,8 @@ export default function Navbar({
                     ? 'lg:max-h-0 lg:opacity-0 lg:pointer-events-none'
                     : 'max-h-40 opacity-100'
                     } ${isScrolled ? 'border-b-0' : 'border-b border-gray-100/10'}`}>
-                    <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className={`flex justify-between items-center transition-all duration-300 ${isScrolled ? 'h-14' : 'h-16'}`}>
+                    <div className={`${activeTemplate === 'kompasiana' ? 'max-w-[1440px]' : 'max-w-[1100px]'} mx-auto px-4 sm:px-6 lg:px-8`}>
+                        <div className={`flex justify-between items-center gap-4 transition-all duration-300 ${isScrolled ? 'h-14' : 'h-16'}`}>
 
                             {/* Logo */}
                             <div className="flex-1 flex justify-start">
@@ -175,10 +175,29 @@ export default function Navbar({
                                 </Link>
                             </div>
 
+                            {/* Centered Search Bar for Kompasiana */}
+                            {activeTemplate === 'kompasiana' && (
+                                <form
+                                    onSubmit={handleSearch}
+                                    className="hidden lg:flex items-center bg-gray-100 rounded-full px-4 py-2 w-full max-w-md border border-gray-200 focus-within:bg-white focus-within:border-[#0077b6] focus-within:ring-1 focus-within:ring-[#0077b6] transition-all"
+                                >
+                                    <input
+                                        type="text"
+                                        placeholder="Cari tokoh, topik atau peristiwa..."
+                                        className="bg-transparent border-none text-xs w-full text-black placeholder-gray-500 focus:outline-none focus:ring-0"
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                    />
+                                    <button type="submit" className="text-gray-500 hover:text-[#0077b6] transition-colors" aria-label="Cari Berita">
+                                        <Search className="w-4 h-4" />
+                                    </button>
+                                </form>
+                            )}
+
                             {/* Right: Actions */}
                             <div className="flex items-center space-x-4 absolute right-4 lg:static lg:flex-1 lg:justify-end">
-                                {/* Search Bar (Desktop) - Hide when scrolled */}
-                                {!isScrolled && (
+                                {/* Search Bar (Desktop) - Hide when scrolled or kompasiana */}
+                                {!isScrolled && activeTemplate !== 'kompasiana' && (
                                     <div className={`hidden lg:flex items-center rounded px-3 py-1.5 w-64 border transition-colors ${activeTemplate === 'cnn' ? 'bg-white/10 border-white/20 focus-within:border-white' : 'bg-gray-50 border-gray-200 focus-within:border-black focus-within:ring-1 focus-within:ring-black'}`}>
                                         <input
                                             type="text"

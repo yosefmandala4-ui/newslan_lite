@@ -60,9 +60,9 @@ export default function LayoutWrapper({
                 siteLogoUrl={siteLogoUrl}
                 siteDescription={siteDescription}
                 activeTemplate={activeTemplate}
-                hideCategories={pathname.startsWith('/products')}
+                hideCategories={pathname.startsWith('/products') || activeTemplate === 'kompasiana'}
             />
-            <div className={isGamePortal ? "w-full bg-transparent min-h-screen transition-all duration-300" : "boxed-container transition-all duration-300"}>
+            <div className={isGamePortal || activeTemplate === 'kompasiana' ? "w-full bg-transparent min-h-screen transition-all duration-300" : "boxed-container transition-all duration-300"}>
                 <main className="min-h-screen">
                     {children}
                 </main>

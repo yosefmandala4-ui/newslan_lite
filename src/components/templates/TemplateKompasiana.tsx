@@ -76,19 +76,6 @@ export default function TemplateKompasiana({
 
     return (
         <div className="bg-[#f4f6f9] min-h-screen pb-12">
-            {/* Breaking News Ticker */}
-            {breakingNews && breakingNews.length > 0 && (
-                <div className="bg-white border-b border-gray-200">
-                    <div className="max-w-[1200px] mx-auto px-3 sm:px-6">
-                        <BreakingNewsTicker
-                            news={breakingNews
-                                .map((b: any) => (typeof b === 'string' ? b : b?.title))
-                                .filter(Boolean)}
-                        />
-                    </div>
-                </div>
-            )}
-
             {/* Mobile Horizontal Category Pills (hidden on lg+) */}
             <div className="lg:hidden bg-white border-b border-gray-200 sticky top-[60px] z-30">
                 <div className="flex items-center gap-2 overflow-x-auto no-scrollbar px-3 py-2.5">
@@ -118,8 +105,8 @@ export default function TemplateKompasiana({
                 </div>
             </div>
 
-            {/* Main 3-Column Kompasiana Container */}
-            <div className="max-w-[1200px] mx-auto px-3 sm:px-6 pt-4 lg:pt-6">
+            {/* Main 3-Column Kompasiana Container (Almost Full Width) */}
+            <div className="max-w-[1440px] mx-auto px-3 sm:px-6 pt-4 lg:pt-6">
                 <div className="flex flex-col lg:flex-row gap-5 items-start">
                     {/* LEFT SIDEBAR (Desktop Only) */}
                     <aside className="hidden lg:block w-[220px] shrink-0 sticky top-20 space-y-4">
