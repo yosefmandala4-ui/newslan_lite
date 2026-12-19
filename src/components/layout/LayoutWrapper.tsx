@@ -71,7 +71,7 @@ export default function LayoutWrapper({
                 <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-16">
                         <div className="space-y-6">
-                            <Link href="/" className="flex flex-col items-start gap-4 brightness-0 invert opacity-80 hover:opacity-100 transition-all">
+                            <Link href="/" className="flex flex-col items-start gap-4 opacity-95 hover:opacity-100 transition-all">
                                 {logoType === 'image' && siteLogoUrl ? (
                                     <div className="relative h-12 w-48 transition-all">
                                         <img
