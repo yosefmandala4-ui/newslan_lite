@@ -571,6 +571,42 @@ export default function SettingsPage() {
                                 </div>
                                 {settings.active_template === 'newspaper' && <Check className="w-4 h-4 text-primary ml-auto" />}
                             </button>
+
+                            <button
+                                onClick={() => setSettings({ ...settings, active_template: 'kompasiana' })}
+                                className={`p-4 rounded-xl border-2 transition-all text-left space-y-3 ${settings.active_template === 'kompasiana' ? 'border-primary bg-primary/5' : 'border-slate-100 hover:border-slate-200'}`}
+                            >
+                                <div className="aspect-video bg-[#f4f6f9] rounded-lg overflow-hidden relative border border-slate-200">
+                                    <div className="absolute inset-2 flex gap-1.5">
+                                        <div className="w-1/5 bg-white rounded-sm border border-slate-200 p-1 space-y-1">
+                                            <div className="h-1.5 bg-[#0077b6]/30 rounded-sm" />
+                                            <div className="h-1 bg-slate-200 rounded-sm" />
+                                            <div className="h-1 bg-slate-200 rounded-sm" />
+                                        </div>
+                                        <div className="flex-1 space-y-1.5">
+                                            <div className="grid grid-cols-3 gap-1 h-1/3">
+                                                <div className="bg-slate-800 rounded-sm" />
+                                                <div className="bg-slate-700 rounded-sm" />
+                                                <div className="bg-slate-800 rounded-sm" />
+                                            </div>
+                                            <div className="bg-white rounded-sm border border-slate-200 flex-1 p-1 space-y-1">
+                                                <div className="h-1.5 bg-slate-300 w-3/4 rounded-sm" />
+                                                <div className="h-3 bg-slate-200 rounded-sm" />
+                                            </div>
+                                        </div>
+                                        <div className="w-1/4 bg-white rounded-sm border border-slate-200 p-1 space-y-1">
+                                            <div className="h-1/2 bg-[#0077b6]/20 rounded-sm" />
+                                            <div className="h-1 bg-slate-200 rounded-sm" />
+                                            <div className="h-1 bg-slate-200 rounded-sm" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p className="font-bold text-sm">Kompasiana Style</p>
+                                    <p className="text-[10px] text-slate-500">3 kolom modern + Spotlight swipeable & ramah mobile.</p>
+                                </div>
+                                {settings.active_template === 'kompasiana' && <Check className="w-4 h-4 text-primary ml-auto" />}
+                            </button>
                         </div>
                     </div>
 

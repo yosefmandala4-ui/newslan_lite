@@ -30,6 +30,7 @@ import TemplateMagazine from '@/components/templates/TemplateMagazine'
 import TemplateDetik from '@/components/templates/TemplateDetik'
 import TemplateCNN from '@/components/templates/TemplateCNN'
 import TemplateNewspaper from '@/components/templates/TemplateNewspaper'
+import TemplateKompasiana from '@/components/templates/TemplateKompasiana'
 
 export default async function HomePage({
   searchParams,
@@ -112,6 +113,8 @@ export default async function HomePage({
       return <TemplateCNN {...templateProps} />
     case 'newspaper':
       return <TemplateNewspaper {...templateProps} />
+    case 'kompasiana':
+      return <TemplateKompasiana {...templateProps} />
     case 'tempo':
     default:
       return <TemplateTempo {...templateProps} />

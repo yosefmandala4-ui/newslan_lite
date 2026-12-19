@@ -15,7 +15,7 @@ export interface SiteSettings {
     site_favicon_url: string
     site_url: string
     header_scripts: string
-    active_template: 'tempo' | 'grid' | 'magazine' | 'detik' | 'cnn' | 'newspaper'
+    active_template: 'tempo' | 'grid' | 'magazine' | 'detik' | 'cnn' | 'newspaper' | 'kompasiana'
     footer_copyright?: string
     ads_txt?: string
 }
