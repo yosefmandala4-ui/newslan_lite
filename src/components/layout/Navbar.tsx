@@ -394,14 +394,21 @@ export default function Navbar({
                     <div className={`lg:hidden border-t animate-in slide-in-from-top duration-200 absolute w-full left-0 top-[60px] shadow-xl h-screen overflow-y-auto pb-40 z-50 ${activeTemplate === 'cnn' ? 'bg-[#111111] border-white/10 text-white' : 'bg-white border-gray-100 text-black'}`}>
                         <div className="p-4 space-y-6">
                             {/* Mobile Search */}
-                            <div className="flex items-center bg-gray-50 rounded px-3 py-2 border border-gray-200 focus-within:border-black focus-within:ring-1 focus-within:ring-black">
+                            <form
+                                onSubmit={handleSearch}
+                                className="flex items-center bg-gray-50 rounded px-3 py-2 border border-gray-200 focus-within:border-black focus-within:ring-1 focus-within:ring-black"
+                            >
                                 <input
-                                    type="text"
+                                    type="search"
                                     placeholder="Cari berita..."
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
                                     className="bg-transparent border-none text-sm text-black placeholder-gray-500 w-full focus:outline-none"
                                 />
-                                <Search className="w-4 h-4 text-gray-400" />
-                            </div>
+                                <button type="submit" className="p-1 text-gray-400 hover:text-black transition-colors" aria-label="Cari Berita">
+                                    <Search className="w-4 h-4" />
+                                </button>
+                            </form>
 
                             <div className="space-y-1">
                                 <p className={`text-xs font-black uppercase mb-3 tracking-widest pl-1 ${activeTemplate === 'cnn' ? 'text-white/40' : 'text-gray-400'}`}>Kategori</p>
